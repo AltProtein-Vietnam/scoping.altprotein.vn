@@ -40,7 +40,7 @@ Type: Archivo Extended (headings, chapter and search-result titles, width 125%),
 
 ## Local development
 
-Use Node.js 24 and pnpm 11.19.0 (Node 22.12 or later works).
+Use Node.js 24 and pnpm 11.19.0 (Node 22.16 or later works).
 
 ```sh
 pnpm install --frozen-lockfile
