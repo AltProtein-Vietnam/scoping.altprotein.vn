@@ -3,7 +3,11 @@ import seed from '../../seed/seed.json' with { type: 'json' };
 import site from '../../src/generated/site.json' with { type: 'json' };
 
 test.beforeAll(async ({ request }) => {
-  const response = await request.post('/_emdash/api/setup/dev-bypass');
+  // On an empty local D1, EmDash 1.7 saves the seeded pages and then fails the request when
+  // indexing their media usage would exceed D1's per-request query budget; a second call
+  // finds the pages already seeded and completes.
+  let response = await request.post('/_emdash/api/setup/dev-bypass');
+  if (!response.ok()) response = await request.post('/_emdash/api/setup/dev-bypass');
   expect(response.ok()).toBeTruthy();
 });
 

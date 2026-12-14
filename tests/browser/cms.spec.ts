@@ -11,7 +11,10 @@ test('editor can save, privately preview and publish a page; reseeding preserves
     baseURL,
     extraHTTPHeaders: { Origin: baseURL, 'X-EmDash-Request': '1' },
   });
-  expect((await editor.post('/_emdash/api/setup/dev-bypass')).ok()).toBeTruthy();
+  // A second call completes setup when the first one seeds an empty local D1 (see site.spec.ts).
+  let setup = await editor.post('/_emdash/api/setup/dev-bypass');
+  if (!setup.ok()) setup = await editor.post('/_emdash/api/setup/dev-bypass');
+  expect(setup.ok()).toBeTruthy();
   const endpoint = '/_emdash/api/content/pages/ch30-unknowns';
   const originalResponse = await editor.get(endpoint);
   expect(originalResponse.ok()).toBeTruthy();
